@@ -50,15 +50,25 @@ IS_TERMUX = os.path.exists('/data/data/com.termux')
 BASE_DIR = Path(__file__).parent.parent.absolute()
 
 # === Bot Token ===
-BOT_TOKEN = os.getenv("TELEKU_BOT_TOKEN", "").strip()
-if not BOT_TOKEN:
-    BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+BOT_TOKEN = (
+    os.getenv("TELEKU_BOT_TOKEN", "").strip()
+    or os.getenv("BOT_TOKEN", "").strip()
+    or os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+)
 
-ADMIN_USER_IDS_STR = os.getenv("ADMIN_USER_IDS", "").strip()
+ADMIN_USER_IDS_STR = (
+    os.getenv("ADMIN_USER_IDS", "").strip()
+    or os.getenv("TELEKU_ADMIN_USER_IDS", "").strip()
+)
 ADMIN_USER_IDS = set(int(uid.strip()) for uid in ADMIN_USER_IDS_STR.split(",") if uid.strip().isdigit())
 
 # === Mongo ===
-MONGO_URL = os.getenv("TELEKU_MONGO_URL", os.getenv("MONGO_URL", "")).strip()
+MONGO_URL = (
+    os.getenv("MONGODB_URI", "").strip()
+    or os.getenv("MONGO_URL", "").strip()
+    or os.getenv("TELEKU_MONGO_URL", "").strip()
+    or os.getenv("MONGODB_URL", "").strip()
+)
 
 
 # === Additional constants from original file (auto-extracted) ===

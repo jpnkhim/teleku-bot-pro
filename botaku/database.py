@@ -31,24 +31,41 @@ def init_database():
     if MongoClient is None:
         logger.error("pymongo not installed")
         return None, None, None
-    if not MONGO_URL:
-        logger.error("MONGO_URL tidak di-set!")
+    
+    import os
+    mongo_uri = (
+        MONGO_URL
+        or os.getenv("MONGODB_URI", "").strip()
+        or os.getenv("MONGO_URL", "").strip()
+        or os.getenv("TELEKU_MONGO_URL", "").strip()
+    )
+    if not mongo_uri:
+        logger.error("❌ MONGODB_URI / MONGO_URL environment variable tidak di-set!")
         return None, None, None
+        
     try:
         client = MongoClient(
-            MONGO_URL,
-            serverSelectionTimeoutMS=20000,
-            connectTimeoutMS=20000,
-            socketTimeoutMS=20000
+            mongo_uri,
+            serverSelectionTimeoutMS=15000,
+            connectTimeoutMS=15000,
+            socketTimeoutMS=15000
         )
         client.admin.command('ping')
-        db = client['indonesian']
+        # Ambil default database dari URI atau fallback ke indonesian
+        try:
+            db_name = client.get_default_database().name
+        except Exception:
+            db_name = "indonesian"
+        db = client[db_name]
         collection = db['telegram_accounts']
-        collection.create_index([("nomor_telepon", ASCENDING)], unique=True)
+        try:
+            collection.create_index([("nomor_telepon", ASCENDING)], unique=True)
+        except Exception as idx_err:
+            logger.warning(f"Index creation warning: {idx_err}")
         log_collection = db["telegram_logs"]
         automation_collection = db["automation_tasks"]
         schedule_collection = db["automation_schedules"]
-        logger.info("✅ Database connected")
+        logger.info(f"✅ Database connected (DB: {db_name})")
         return client, db, collection
     except ConnectionFailure as e:
         logger.error(f"❌ Mongo ConnectionFailure: {e}")

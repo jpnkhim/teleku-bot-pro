@@ -8,6 +8,7 @@ main.py - Entry point for TeleKu Bot (Koyeb Free Web Service Ready)
 from __future__ import annotations
 import os
 import sys
+import time
 import json
 import signal
 import socket
@@ -67,7 +68,7 @@ def start_health_check_server():
     global _HTTPD_SERVER
     port = int(os.getenv("PORT", "8000"))
     if check_port_in_use(port):
-        logger.info(f"ℹ️ Port {port} already in use, skipping health server")
+        logger.info(f"ℹ️ Port {port} already in use, health server active")
         return
 
     def _run():
@@ -80,9 +81,9 @@ def start_health_check_server():
                 httpd.serve_forever()
         except OSError as e:
             if e.errno == 98:
-                logger.info(f"Port {port} in use, skipping background server")
+                logger.info(f"Port {port} in use, skipping duplicate listener")
             else:
-                logger.warning(f"Health server error: {e}")
+                logger.warning(f"Health server warning: {e}")
 
     t = threading.Thread(target=_run, daemon=True, name="health-server")
     t.start()
@@ -124,6 +125,9 @@ def register_signal_handlers():
 def main():
     register_signal_handlers()
 
+    # 1. Start health check server FIRST so Koyeb / Cloud health probes succeed immediately
+    start_health_check_server()
+
     logger.info("=" * 60)
     logger.info("🚀 Starting TeleKu Bot — Koyeb Free Web Service Production Engine")
     logger.info("=" * 60)
@@ -133,13 +137,24 @@ def main():
     logger.info("• Core Features: Kirim Pesan, Kirim Cepat, File TXT, OTP, Bulk Join, Kelola Akun, Automation Engine, Scheduler, JSON Export")
     logger.info("=" * 60)
 
-    start_health_check_server()
     global _singleton_lock
     _singleton_lock = acquire_singleton_lock()
 
-    client, db, collection = init_database()
+    # 2. Database connection with retry loop
+    client = None
+    retry_count = 0
+    max_retries = 5
+    while client is None and retry_count < max_retries:
+        retry_count += 1
+        client, db, collection = init_database()
+        if client is None:
+            logger.warning(f"⚠️ Database connection attempt {retry_count}/{max_retries} failed. Retrying in 3 seconds...")
+            time.sleep(3)
+
     if client is None:
-        logger.error("❌ Database initialization failed. Please verify MONGODB_URI environment variable.")
+        logger.error("❌ Database initialization failed. Please check MONGODB_URI environment variable on Koyeb / Host.")
+        # If in container, keep health server alive so logs can be inspected without crash loop
+        time.sleep(30)
         sys.exit(1)
 
     from botaku.bot import build_application

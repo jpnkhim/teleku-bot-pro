@@ -218,7 +218,7 @@ async def bot_send_main_menu(update: Update, context: ContextTypes.DEFAULT_TYPE,
 
     if update.callback_query:
         try:
-            await safe_edit_query_message(update.callback_query, content, reply_markup=kb, parse_mode="Markdown")
+            await safe_edit_query_message(update.callback_query, content, reply_markup=kb, parse_mode="Markdown", context=context)
             return
         except Exception as e:
             logger.warning(f"edit callback query di bot_send_main_menu gagal: {e}")
@@ -284,18 +284,29 @@ def get_cancel_sending_keyboard():
         [InlineKeyboardButton("🔙 Kembali ke Menu Utama", callback_data="sub_back_main")]
     ])
 
-async def safe_edit_query_message(query, text: str, reply_markup=None, parse_mode="Markdown"):
+async def safe_edit_query_message(query, text: str, reply_markup=None, parse_mode="Markdown", context=None):
     """Helper aman untuk edit_message_text callback query - fallback tanpa markdown jika gagal"""
     try:
         await query.edit_message_text(text, reply_markup=reply_markup, parse_mode=parse_mode)
+        return
     except Exception as e:
         logger.warning(f"edit_message_text dengan Markdown gagal: {e}, fallback tanpa parse_mode")
         try:
             await query.edit_message_text(text, reply_markup=reply_markup, parse_mode=None)
+            return
         except Exception as e2:
             logger.error(f"edit_message_text fallback juga gagal: {e2}")
-            try:
-                if query.message and hasattr(query.message, 'reply_text'):
-                    await query.message.reply_text(text, reply_markup=reply_markup, parse_mode=None)
-            except Exception:
-                pass
+    
+    if context and getattr(context, "bot", None) and getattr(query, "message", None):
+        try:
+            chat_id = query.message.chat_id if hasattr(query.message, "chat_id") else query.message.chat.id
+            await context.bot.send_message(chat_id=chat_id, text=text, reply_markup=reply_markup, parse_mode=None)
+            return
+        except Exception:
+            pass
+
+    if getattr(query, "message", None) and hasattr(query.message, "reply_text"):
+        try:
+            await query.message.reply_text(text, reply_markup=reply_markup, parse_mode=None)
+        except Exception:
+            pass
