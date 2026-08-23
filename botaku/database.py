@@ -4,11 +4,31 @@ Robust TLS/SSL connection handling for Firestore MongoDB API, MongoDB Atlas, and
 """
 from __future__ import annotations
 import os
+import ssl
 import asyncio
 import logging
 from .config import MONGO_URL
 
 logger = logging.getLogger("telekubot")
+
+# Monkey-patch PyMongo SSLContext builder to handle OpenSSL 3.0+ EOF/Renegotiation quirks
+try:
+    import pymongo.ssl_support as _ss
+    _orig_get_ssl_ctx = _ss.get_ssl_context
+
+    def _patch_ssl_ctx(*args, **kwargs):
+        ctx = _orig_get_ssl_ctx(*args, **kwargs)
+        if hasattr(ssl, "OP_IGNORE_UNEXPECTED_EOF"):
+            ctx.options |= ssl.OP_IGNORE_UNEXPECTED_EOF
+        if hasattr(ssl, "OP_LEGACY_SERVER_CONNECT"):
+            ctx.options |= ssl.OP_LEGACY_SERVER_CONNECT
+        if hasattr(ssl, "OP_NO_RENEGOTIATION"):
+            ctx.options &= ~ssl.OP_NO_RENEGOTIATION
+        return ctx
+
+    _ss.get_ssl_context = _patch_ssl_ctx
+except Exception as e:
+    logger.debug(f"PyMongo SSL patch note: {e}")
 
 try:
     import certifi
@@ -54,37 +74,63 @@ def init_database():
     # Sanitasi URI: hilangkan whitespace/kutip yang tidak sengaja terbawa
     mongo_uri = mongo_uri.strip().strip("'").strip('"')
 
+    candidate_client = None
+    errors = []
+
     # Attempt 1: Standard connection with certifi CA bundle
     try:
         kwargs = {
-            "serverSelectionTimeoutMS": 10000,
-            "connectTimeoutMS": 10000,
-            "socketTimeoutMS": 10000
+            "serverSelectionTimeoutMS": 8000,
+            "connectTimeoutMS": 8000,
+            "socketTimeoutMS": 8000
         }
         if CERTIFI_CA and os.path.exists(CERTIFI_CA):
             kwargs["tlsCAFile"] = CERTIFI_CA
 
-        candidate_client = MongoClient(mongo_uri, **kwargs)
-        candidate_client.admin.command('ping')
-        client = candidate_client
+        c1 = MongoClient(mongo_uri, **kwargs)
+        c1.admin.command('ping')
+        candidate_client = c1
         logger.info("✅ Database connected via certifi TLS bundle")
     except Exception as e1:
-        logger.warning(f"⚠️ Primary TLS connection attempt failed: {e1}. Trying fallback TLS configuration...")
+        errors.append(f"certifi: {e1}")
+
+    # Attempt 2: Fallback with tlsInsecure=True / tlsAllowInvalidCertificates=True
+    if candidate_client is None:
         try:
-            # Attempt 2: Fallback with tlsAllowInvalidCertificates for Firestore/DocumentDB TLS compatibility
-            fallback_client = MongoClient(
+            c2 = MongoClient(
                 mongo_uri,
                 tlsAllowInvalidCertificates=True,
-                serverSelectionTimeoutMS=12000,
-                connectTimeoutMS=12000,
-                socketTimeoutMS=12000
+                tlsAllowInvalidHostnames=True,
+                serverSelectionTimeoutMS=10000,
+                connectTimeoutMS=10000,
+                socketTimeoutMS=10000
             )
-            fallback_client.admin.command('ping')
-            client = fallback_client
+            c2.admin.command('ping')
+            candidate_client = c2
             logger.info("✅ Database connected via fallback TLS configuration")
         except Exception as e2:
-            logger.error(f"❌ DB connection error: Primary ({e1}) | Fallback ({e2})")
-            return None, None, None
+            errors.append(f"tlsAllowInvalid: {e2}")
+
+    # Attempt 3: Bare connection with standard system certificates
+    if candidate_client is None:
+        try:
+            c3 = MongoClient(
+                mongo_uri,
+                serverSelectionTimeoutMS=10000,
+                connectTimeoutMS=10000,
+                socketTimeoutMS=10000
+            )
+            c3.admin.command('ping')
+            candidate_client = c3
+            logger.info("✅ Database connected via system TLS")
+        except Exception as e3:
+            errors.append(f"system_tls: {e3}")
+
+    if candidate_client is None:
+        logger.error(f"❌ DB connection error across all strategies: {' | '.join(errors)}")
+        return None, None, None
+
+    client = candidate_client
 
     try:
         try:

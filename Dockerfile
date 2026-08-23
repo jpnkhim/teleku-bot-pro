@@ -4,11 +4,13 @@ WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8000
+    PORT=8000 \
+    OPENSSL_CONF=/etc/ssl/openssl.cnf
 
-# Install runtime dependencies and certificates
+# Install runtime dependencies, CA certificates, and adjust SECLEVEL for OpenSSL 3 TLS compatibility
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
+    && sed -i 's/DEFAULT@SECLEVEL=2/DEFAULT@SECLEVEL=1/g' /etc/ssl/openssl.cnf || true \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python requirements
