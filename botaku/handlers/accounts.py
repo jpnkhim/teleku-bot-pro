@@ -243,7 +243,7 @@ async def bot_accounts_search_input(update, context):
         await update.message.reply_text(f"❌ Error: {e}")
         return STATE_MAIN_MENU
     search_map = context.user_data.get("acc_search_query") or {}
-    if text.lower() in ("all", "*", "semua", ""):
+    if text.lower() in ("all", "*", "semua", "clear", "reset", ""):
         search_map.pop(action, None)
         akun_list = akun_list_all
         header_hint = f"filter di-reset — {len(akun_list)} akun"
@@ -252,6 +252,20 @@ async def bot_accounts_search_input(update, context):
         akun_list = filter_accounts_by_query(akun_list_all, text)
         header_hint = f"filter: `{text}` — {len(akun_list)}/{len(akun_list_all)} akun"
     context.user_data["acc_search_query"] = search_map
+    
+    # Sinkronisasi daftar akun ke context data sesuai action
+    if action == "otp":
+        context.user_data["otp_akun_list"] = akun_list
+    elif action == "info":
+        context.user_data["info_akun_list"] = akun_list
+    elif action == "test":
+        context.user_data["test_akun_list"] = akun_list
+    elif action == "tags":
+        context.user_data["tag_akun_list"] = akun_list
+    elif action == "btnid":
+        context.user_data["btnid_akun_list"] = akun_list
+    elif action == "delete":
+        context.user_data["hapus_akun_phones"] = [a.get("nomor_telepon", "") for a in akun_list]
 
     title_map = {
         "list": "📊 *DAFTAR AKUN*",
@@ -263,21 +277,26 @@ async def bot_accounts_search_input(update, context):
         "btnid": "🔘 *AMBIL ID BUTTON INTERAKTIF*",
     }
     title = title_map.get(action, "👥 *KELOLA AKUN*")
+    chat = update.effective_chat
+    chat_id = chat.id if chat else 0
     if not akun_list:
-        await update.message.reply_text(
-            f"{title} — {header_hint}\n\n⚠️ Tidak ada akun yang cocok. Coba kata kunci lain.",
-            reply_markup=InlineKeyboardMarkup([
-                [InlineKeyboardButton("🔎 Cari Lagi", callback_data=f"acc_search:{action}")],
-                [InlineKeyboardButton("🔙 Kembali", callback_data="sub_back_akun")],
-            ]),
-            parse_mode="Markdown",
-        )
+        msg_empty = f"{title} — {header_hint}\n\n⚠️ Tidak ada akun yang cocok. Coba kata kunci lain."
+        kb_empty = InlineKeyboardMarkup([
+            [InlineKeyboardButton("🔎 Cari Lagi", callback_data=f"acc_search:{action}"),
+             InlineKeyboardButton("📋 Tampilkan Semua", callback_data=f"acc_search_cancel:{action}")],
+            [InlineKeyboardButton("🔙 Kembali ke Kelola Akun", callback_data="sub_back_akun")],
+        ])
+        if context.bot and chat_id:
+            await context.bot.send_message(chat_id=chat_id, text=msg_empty, reply_markup=kb_empty, parse_mode="Markdown")
+        elif update.message:
+            await update.message.reply_text(msg_empty, reply_markup=kb_empty, parse_mode="Markdown")
     else:
-        await update.message.reply_text(
-            f"{title} — {header_hint}\n\nPilih akun:",
-            reply_markup=get_paginated_accounts_keyboard(akun_list, action, page=0),
-            parse_mode="Markdown",
-        )
+        msg_found = f"{title} — {header_hint}\n\nPilih akun dari daftar interaktif di bawah:"
+        kb_found = get_paginated_accounts_keyboard(akun_list, action, page=0)
+        if context.bot and chat_id:
+            await context.bot.send_message(chat_id=chat_id, text=msg_found, reply_markup=kb_found, parse_mode="Markdown")
+        elif update.message:
+            await update.message.reply_text(msg_found, reply_markup=kb_found, parse_mode="Markdown")
     return STATE_MAIN_MENU
 
 async def bot_accounts_action_callback(update: "Update", context: "ContextTypes.DEFAULT_TYPE"):
@@ -436,19 +455,43 @@ def get_akun_scope_keyboard():
     return _kb()
 
 def filter_accounts_by_query(akun_list, query: str):
-    q = (query or "").lower()
-    if not q:
+    raw_q = (query or "").strip().lower()
+    if not raw_q or raw_q in ("all", "*", "semua", "clear", "reset"):
         return akun_list
+
+    clean_q = raw_q.lstrip("@").lstrip("#").replace(" ", "").replace("-", "")
+    phone_clean_q = clean_q.lstrip("+")
+
     result = []
     for akun in akun_list:
-        fields = [
-            str(akun.get("name", "")),
-            str(akun.get("nomor_telepon", "")),
-            str(akun.get("username", "")),
-            " ".join(akun.get("tags", []) or []),
-        ]
-        combined = " ".join(fields).lower()
-        if q in combined:
+        name = str(akun.get("name", "")).lower()
+        first_name = str(akun.get("first_name", "")).lower()
+        last_name = str(akun.get("last_name", "")).lower()
+        username = str(akun.get("username", "")).lower().lstrip("@")
+        phone = str(akun.get("nomor_telepon", "") or akun.get("phone", "")).lower()
+        phone_digits = "".join(filter(str.isdigit, phone))
+        api_id = str(akun.get("api_id", "")).lower()
+        user_id = str(akun.get("user_id", "") or akun.get("telegram_id", "")).lower()
+        status = str(akun.get("status", "")).lower()
+        tags_list = [str(t).lower().lstrip("#") for t in (akun.get("tags", []) or [])]
+        tags_str = " ".join(tags_list)
+        notes = str(akun.get("notes", "") or akun.get("keterangan", "")).lower()
+
+        match = (
+            raw_q in name
+            or raw_q in first_name
+            or raw_q in last_name
+            or (clean_q and clean_q in username)
+            or raw_q in phone
+            or (phone_clean_q and phone_clean_q in phone_digits)
+            or (raw_q and raw_q in api_id)
+            or (raw_q and raw_q in user_id)
+            or (raw_q and raw_q in status)
+            or any(raw_q == t or raw_q in t for t in tags_list)
+            or (clean_q and clean_q in tags_str)
+            or (raw_q and raw_q in notes)
+        )
+        if match:
             result.append(akun)
     return result
 
@@ -1057,8 +1100,11 @@ async def bot_tag_input(update: "Update", context: "ContextTypes.DEFAULT_TYPE"):
     return STATE_MAIN_MENU
 
 async def bot_search_query(update: "Update", context: "ContextTypes.DEFAULT_TYPE"):
-    pesan = (update.message.text or "").strip()
-    if pesan.startswith("🔙"):
+    pesan = (update.message.text or "").strip() if update.message else ""
+    if not pesan and update.callback_query:
+        pesan = update.callback_query.data or ""
+
+    if pesan.startswith("🔙") or pesan in ["sub_back_akun", "sub_back_main"]:
         return await handle_cancel(update, context)
 
     try:
@@ -1068,20 +1114,51 @@ async def bot_search_query(update: "Update", context: "ContextTypes.DEFAULT_TYPE
         return STATE_MAIN_MENU
 
     hasil = filter_accounts_by_query(akun_list, pesan)
-    if not hasil:
-        await bot_send_main_menu(update, context, "⚠️ Tidak ada akun yang cocok.")
-        return STATE_MAIN_MENU
+    chat = update.effective_chat
+    chat_id = chat.id if chat else 0
 
-    lines = [f"🔎 *Hasil Pencarian* ({len(hasil)} akun)\n"]
-    for idx, akun in enumerate(hasil, 1):
+    if not hasil:
+        buttons = [
+            [InlineKeyboardButton("🔎 Cari Lagi", callback_data="sub_akun_search"),
+             InlineKeyboardButton("📋 Tampilkan Semua", callback_data="sub_akun_list")],
+            [InlineKeyboardButton("🔙 Kembali ke Kelola Akun", callback_data="sub_back_akun")]
+        ]
+        msg_not_found = (
+            f"⚠️ *Tidak ditemukan akun yang cocok dengan:* `{pesan}`\n\n"
+            "Tips pencarian:\n"
+            "• Cari berdasarkan nama atau nomor telepon (contoh: `+628...` atau `08...`)\n"
+            "• Cari username (contoh: `@username` atau `username`)\n"
+            "• Cari tag atau status (contoh: `vip`, `aktif`, `terblokir`)\n"
+            "• Ketik `all` untuk menampilkan semua akun."
+        )
+        if context.bot and chat_id:
+            await context.bot.send_message(
+                chat_id=chat_id,
+                text=msg_not_found,
+                reply_markup=InlineKeyboardMarkup(buttons),
+                parse_mode="Markdown",
+            )
+        return STATE_SEARCH_QUERY
+
+    context.user_data["info_akun_list"] = hasil
+    context.user_data["acc_search_query"] = {"info": pesan}
+    lines = [
+        "🔎 *HASIL PENCARIAN AKUN*\n",
+        f"• Kata Kunci: `{pesan}`",
+        f"• Ditemukan: *{len(hasil)}* dari *{len(akun_list)}* akun\n"
+    ]
+    for idx, akun in enumerate(hasil[:10], 1):
         tags = ", ".join(akun.get("tags", []) or []) or "-"
         lines.append(f"{idx}. `{akun.get('nomor_telepon', 'N/A')}` | {akun.get('name', 'N/A')} | {tags}")
 
-    await bot_send_main_menu(
-        update,
-        context,
-        "\n".join(lines) + build_next_steps(["Cari lagi dengan kata kunci lain", "Kembali ke menu"]),
-    )
+    header_text = "\n".join(lines) + "\n\nPilih akun dari tombol di bawah untuk melihat rincian:"
+    if context.bot and chat_id:
+        await context.bot.send_message(
+            chat_id=chat_id,
+            text=header_text,
+            reply_markup=get_paginated_accounts_keyboard(hasil, "info", page=0),
+            parse_mode="Markdown",
+        )
     return STATE_MAIN_MENU
 
 async def bot_hapus_akun(update: "Update", context: "ContextTypes.DEFAULT_TYPE"):

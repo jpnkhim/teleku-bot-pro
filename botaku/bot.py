@@ -205,6 +205,12 @@ def build_application():
             ],
             STATE_SEARCH_QUERY: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_search_query),
+                CallbackQueryHandler(bot_accounts_search_callback, pattern=r"^acc_search:"),
+                CallbackQueryHandler(bot_accounts_search_cancel_callback, pattern=r"^acc_search_cancel:"),
+                CallbackQueryHandler(bot_accounts_page_callback, pattern=r"^acc_page:"),
+                CallbackQueryHandler(bot_accounts_action_callback, pattern=r"^acc_act:"),
+                CallbackQueryHandler(bot_category_callback, pattern=r"^cat_"),
+                CallbackQueryHandler(bot_submenu_callback, pattern=r"^sub_"),
             ],
             STATE_TAG_PILIH: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_tag_pilih),

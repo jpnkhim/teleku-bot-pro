@@ -27,8 +27,9 @@ async def test_bot_accounts_search():
             "string_sesi": "s1",
             "nomor_telepon": "+62812349999",
             "name": "Budi Marketing",
+            "username": "budi_mkt",
             "status": "aktif",
-            "tags": ["promo"],
+            "tags": ["promo", "vip"],
         }
     )
 
@@ -54,6 +55,90 @@ async def test_bot_accounts_search():
     sent_text = context.bot.send_message.call_args[1]["text"]
     assert "Budi Marketing" in sent_text
     assert "+62812349999" in sent_text
+
+@pytest.mark.asyncio
+async def test_filter_accounts_by_query_all_criteria():
+    sample_accounts = [
+        {
+            "name": "Siti Nurhaliza",
+            "nomor_telepon": "+6281234567890",
+            "username": "siti_cantik",
+            "tags": ["vip", "utama"],
+            "status": "aktif",
+            "api_id": "998877",
+            "user_id": "1001",
+        },
+        {
+            "name": "Agus Pratama",
+            "nomor_telepon": "+6289876543210",
+            "username": "agus_p",
+            "tags": ["cadangan"],
+            "status": "terblokir",
+            "api_id": "112233",
+            "user_id": "1002",
+        },
+    ]
+
+    # Search by clean name
+    res1 = acc_mod.filter_accounts_by_query(sample_accounts, "siti")
+    assert len(res1) == 1 and res1[0]["name"] == "Siti Nurhaliza"
+
+    # Search by phone without +
+    res2 = acc_mod.filter_accounts_by_query(sample_accounts, "81234567890")
+    assert len(res2) == 1 and res2[0]["name"] == "Siti Nurhaliza"
+
+    # Search by username with @
+    res3 = acc_mod.filter_accounts_by_query(sample_accounts, "@agus_p")
+    assert len(res3) == 1 and res3[0]["name"] == "Agus Pratama"
+
+    # Search by tag with #
+    res4 = acc_mod.filter_accounts_by_query(sample_accounts, "#vip")
+    assert len(res4) == 1 and res4[0]["name"] == "Siti Nurhaliza"
+
+    # Search by status
+    res5 = acc_mod.filter_accounts_by_query(sample_accounts, "terblokir")
+    assert len(res5) == 1 and res5[0]["name"] == "Agus Pratama"
+
+    # Search with reset keyword 'all'
+    res6 = acc_mod.filter_accounts_by_query(sample_accounts, "all")
+    assert len(res6) == 2
+
+@pytest.mark.asyncio
+async def test_bot_accounts_search_input_flow():
+    await db_mod.db_insert_one(
+        db_mod.collection,
+        {
+            "api_id": 111,
+            "api_hash": "h1",
+            "string_sesi": "s1",
+            "nomor_telepon": "+628111222333",
+            "name": "Dewi Admin",
+            "status": "aktif",
+            "tags": ["finance"],
+        }
+    )
+
+    user = User(id=123456, first_name="Admin", is_bot=False)
+    chat = Chat(id=123456, type="private")
+    msg = Message(
+        message_id=70,
+        date=MagicMock(),
+        chat=chat,
+        from_user=user,
+        text="Dewi"
+    )
+    update = Update(update_id=70, message=msg)
+
+    context = MagicMock()
+    context.user_data = {"acc_search_action": "info"}
+    context.bot = MagicMock()
+    context.bot.send_message = AsyncMock()
+
+    st = await acc_mod.bot_accounts_search_input(update, context)
+    assert st == STATE_MAIN_MENU
+    assert context.bot.send_message.called
+    assert context.user_data["acc_search_query"]["info"] == "Dewi"
+    assert len(context.user_data["info_akun_list"]) == 1
 
 @pytest.mark.asyncio
 async def test_reset_status_batch():
