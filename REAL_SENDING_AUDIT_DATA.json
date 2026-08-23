@@ -1,0 +1,106 @@
+{
+  "kirim_cepat": "REAL_PASS",
+  "kirim_pesan_multi": "REAL_PASS",
+  "kirim_file_txt": "REAL_PASS",
+  "ambil_otp": "REAL_PASS",
+  "ulangi_aksi": "REAL_PASS",
+  "total_messages_sent": 12,
+  "messages_delivered_details": [
+    {
+      "feature": "Kirim Cepat",
+      "sender": "994996946715",
+      "target": "@serverkutelebot",
+      "message": "\u26a1 [REAL_TEST] Kirim Cepat #1 from 994996946715 (Mixuea) at 13:15:30",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:31.234590+00:00"
+    },
+    {
+      "feature": "Kirim Pesan Multi-Account",
+      "sender": "994996946715",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udce4 [REAL_TEST] Kirim Pesan Multi-Account at 13:15:33",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:36.511557+00:00"
+    },
+    {
+      "feature": "Kirim Pesan Multi-Account",
+      "sender": "994772810541",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udce4 [REAL_TEST] Kirim Pesan Multi-Account at 13:15:33",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:36.511568+00:00"
+    },
+    {
+      "feature": "Kirim Pesan Multi-Account",
+      "sender": "994704112843",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udce4 [REAL_TEST] Kirim Pesan Multi-Account at 13:15:33",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:36.511572+00:00"
+    },
+    {
+      "feature": "Kirim Pesan Multi-Account",
+      "sender": "573154153530",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udce4 [REAL_TEST] Kirim Pesan Multi-Account at 13:15:33",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:36.511575+00:00"
+    },
+    {
+      "feature": "Kirim Pesan Multi-Account",
+      "sender": "994772817148",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udce4 [REAL_TEST] Kirim Pesan Multi-Account at 13:15:33",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:36.511578+00:00"
+    },
+    {
+      "feature": "Kirim File TXT Round-Robin",
+      "sender": "994996946715",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udcc4 [REAL_TEST] Line 1 - Dispatch via File TXT (13:15:38)",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:41.851420+00:00"
+    },
+    {
+      "feature": "Kirim File TXT Round-Robin",
+      "sender": "994772810541",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udcc4 [REAL_TEST] Line 2 - Dispatch via File TXT (13:15:38)",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:41.851431+00:00"
+    },
+    {
+      "feature": "Kirim File TXT Round-Robin",
+      "sender": "994704112843",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udcc4 [REAL_TEST] Line 3 - Dispatch via File TXT (13:15:38)",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:41.851434+00:00"
+    },
+    {
+      "feature": "Kirim File TXT Round-Robin",
+      "sender": "573154153530",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udcc4 [REAL_TEST] Line 4 - Dispatch via File TXT (13:15:38)",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:41.851437+00:00"
+    },
+    {
+      "feature": "Kirim File TXT Round-Robin",
+      "sender": "994772817148",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udcc4 [REAL_TEST] Line 5 - Dispatch via File TXT (13:15:38)",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:41.851439+00:00"
+    },
+    {
+      "feature": "Ulangi Aksi Terakhir",
+      "sender": "994772810541",
+      "target": "@serverkutelebot",
+      "message": "\ud83d\udd01 [REAL_TEST] Repeat Send Verification at 13:15:46",
+      "status": "DELIVERED",
+      "timestamp": "2026-08-23T13:15:48.056673+00:00"
+    }
+  ]
+}

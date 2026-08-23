@@ -1,0 +1,94 @@
+[
+  {
+    "step": "COMMAND_START",
+    "status": "REAL_PASS",
+    "message_id": 18025,
+    "buttons_count": 7,
+    "buttons": [
+      "\ud83d\udce8 Kirim Pesan [cat_kirim]",
+      "\ud83d\udc64 Kelola Akun [cat_akun]",
+      "\ud83d\udc65 Gabung Grup [cat_join]",
+      "\ud83d\udce6 Import & Export [cat_export]",
+      "\ud83e\udd16 Automation [cat_automation]",
+      "\ud83d\udee0\ufe0f Tools & Pengaturan [cat_settings]",
+      "\u2753 Bantuan [cat_help]"
+    ],
+    "text_sample": "```\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551    \u26a1  T E L E K U   B O T  \u26a1    \u2551\n\u2551      Multi-Account Automation     \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550"
+  },
+  {
+    "step": "COMMAND_PING",
+    "status": "REAL_PASS",
+    "text": "\u2328\ufe0f Menu interaktif diaktifkan."
+  },
+  {
+    "step": "COMMAND_STATUS",
+    "status": "REAL_FAIL"
+  },
+  {
+    "step": "COMMAND_STATS",
+    "status": "REAL_FAIL"
+  },
+  {
+    "step": "COMMAND_EXPORT",
+    "status": "REAL_FAIL"
+  },
+  {
+    "step": "COMMAND_BANTUAN",
+    "status": "REAL_FAIL"
+  },
+  {
+    "step": "INLINE_REFRESH_STATUS",
+    "status": "REAL_PASS",
+    "note": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_BROADCAST",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_QUICK",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_FILE",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_OTP",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_BULK_JOIN",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_ACCOUNTS",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_AUTO",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_SCHEDULER",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_EXPORT",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  },
+  {
+    "step": "INLINE_MENU_HELP",
+    "status": "REAL_FAIL",
+    "error": "Encrypted data invalid (caused by GetBotCallbackAnswerRequest)"
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "phase": "MAIN_MENU",
+    "action": "/start",
+    "status": "REAL_PASS",
+    "text_sample": "```\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551    \u26a1  T E L E K U   B O T  \u26a1    \u2551\n\u2551      Multi-Account Automation     \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n```\n\n\ud83d\udc4b Selamat datang, **Fatkhur**!\n\ud83d\udd25 __Ready t",
+    "categories_found": [
+      "cat_kirim",
+      "cat_akun",
+      "cat_join",
+      "cat_export",
+      "cat_automation",
+      "cat_settings",
+      "cat_help"
+    ]
+  },
+  {
+    "phase": "HELP_COMMAND",
+    "action": "/help",
+    "status": "REAL_PASS",
+    "text_sample": "\"\\ud83d\\udcd6 *Bantuan TeleKu Bot*\\n\\nGunakan /start untuk membuka menu utama.\\nGunakan tombol interaktif di bawah pesan untuk navigasi cepat.\""
+  },
+  {
+    "phase": "CATEGORY_CAT_KIRIM",
+    "category": "cat_kirim",
+    "status": "REAL_PASS",
+    "text_sample": "\ud83d\udce8 **MENU KIRIM PESAN**\n\nPilih fitur pengiriman:",
+    "sub_buttons": [
+      "sub_kirim_cepat",
+      "sub_kirim_pesan",
+      "sub_kirim_file",
+      "sub_kirim_otp",
+      "sub_kirim_repeat",
+      "sub_back_main"
+    ]
+  },
+  {
+    "phase": "CATEGORY_CAT_AKUN",
+    "category": "cat_akun",
+    "status": "REAL_PASS",
+    "text_sample": "\ud83d\udc64 **KELOLA AKUN**\n\nPilih aksi:",
+    "sub_buttons": [
+      "sub_akun_add_login",
+      "sub_akun_add_manual",
+      "sub_akun_list",
+      "sub_akun_info",
+      "sub_akun_status",
+      "sub_akun_test",
+      "sub_akun_delete",
+      "sub_akun_reset",
+      "sub_akun_tags",
+      "sub_akun_search",
+      "sub_back_main"
+    ]
+  },
+  {
+    "phase": "CATEGORY_CAT_JOIN",
+    "category": "cat_join",
+    "status": "REAL_PASS",
+    "text_sample": "```\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551    \u26a1  T E L E K U   B O T  \u26a1    \u2551\n\u2551      Multi-Account Automation     \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n```\n\n\ud83d\udc4b Selamat datang, **Fatkhur**!\n\ud83d\udd25 __Ready t",
+    "sub_buttons": [
+      "cat_kirim",
+      "cat_akun",
+      "cat_join",
+      "cat_export",
+      "cat_automation",
+      "cat_settings",
+      "cat_help"
+    ]
+  },
+  {
+    "phase": "CATEGORY_CAT_EXPORT",
+    "category": "cat_export",
+    "status": "REAL_PASS",
+    "text_sample": "\ud83d\udce6 **IMPORT & EXPORT**\n\nPilih aksi:",
+    "sub_buttons": [
+      "sub_export_json",
+      "sub_export_ringkasan",
+      "sub_import_json",
+      "sub_back_main"
+    ]
+  },
+  {
+    "phase": "CATEGORY_CAT_AUTOMATION",
+    "category": "cat_automation",
+    "status": "REAL_PASS",
+    "text_sample": "\ud83e\udd16 **AUTOMATION SCRIPTS**\n\nPilih aksi:",
+    "sub_buttons": [
+      "sub_auto_create",
+      "sub_auto_list",
+      "sub_auto_run",
+      "sub_auto_stop",
+      "sub_auto_delete",
+      "sub_auto_schedule",
+      "sub_back_main"
+    ]
+  },
+  {
+    "phase": "CATEGORY_CAT_SETTINGS",
+    "category": "cat_settings",
+    "status": "REAL_PASS",
+    "text_sample": "\ud83d\udee0\ufe0f **TOOLS & PENGATURAN**\n\nPilih aksi:",
+    "sub_buttons": [
+      "sub_settings_opt",
+      "sub_settings_testdb",
+      "sub_settings_btnid",
+      "sub_back_main"
+    ]
+  },
+  {
+    "phase": "CATEGORY_CAT_HELP",
+    "category": "cat_help",
+    "status": "REAL_PASS",
+    "text_sample": "\u2753 **BANTUAN TELEKU**\n\nBot ini adalah asisten otomatisasi Telegram Anda. Berikut adalah ringkasan fitur:\n\n1\ufe0f\u20e3 **Kirim Pesan**: Kirim pesan masal dengan akun-akun Anda secara cerdas, otomatis, dan tahan",
+    "sub_buttons": [
+      "sub_back_main"
+    ]
+  },
+  {
+    "phase": "ACCOUNT_MANAGEMENT_LIST",
+    "status": "REAL_PASS",
+    "text_sample": "\ud83d\udcca **DAFTAR AKUN (66 Akun)**\n\nPilih akun untuk melihat info ringkas:"
+  },
+  {
+    "phase": "AUTOMATION_ENGINE_LIST",
+    "status": "REAL_PASS",
+    "text_sample": "\ud83e\udd16 **AUTOMATION SCRIPTS**\n\nPilih aksi:"
+  },
+  {
+    "phase": "SETTINGS_VIEW",
+    "status": "REAL_PASS",
+    "text_sample": "\ud83d\udee0\ufe0f **TOOLS & PENGATURAN**\n\nPilih aksi:"
+  },
+  {
+    "phase": "SETTINGS_TEST_DB",
+    "status": "REAL_PASS",
+    "text_sample": "\u2705 **Koneksi Database Oke!**\n\nMongoDB responsif dan normal."
+  },
+  {
+    "phase": "EXPORT_JSON_ACTION",
+    "status": "REAL_PASS",
+    "text_sample": "Export completed"
+  }
+]

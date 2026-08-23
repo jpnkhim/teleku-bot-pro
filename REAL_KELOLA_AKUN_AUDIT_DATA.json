@@ -1,0 +1,250 @@
+[
+  {
+    "step": "Buka Menu Kelola Akun",
+    "button_text": "\ud83d\udc64 Kelola Akun",
+    "callback_data": "cat_akun",
+    "latency_ms": 1849.56,
+    "status": "REAL_PASS",
+    "before_snippet": "\u2705 **KEMBALI KE MENU UTAMA**  Silakan pilih kategori menu di ",
+    "after_snippet": "\ud83d\udc64 **KELOLA AKUN**  Pilih aksi:",
+    "buttons_after": [
+      "\u2795 Tambah Akun Login",
+      "\u2795 Tambah Akun Manual",
+      "\ud83d\udccb Lihat Semua Akun",
+      "\u2139\ufe0f Info Akun",
+      "\ud83d\udcca Status Akun",
+      "\ud83e\uddea Test Akun",
+      "\ud83d\uddd1\ufe0f Hapus Akun",
+      "\ud83d\udd04 Reset Status",
+      "\ud83c\udff7\ufe0f Kelola Tag",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali"
+    ],
+    "timestamp": "2026-08-23T13:21:40.375013+00:00"
+  },
+  {
+    "step": "Lihat Status Akun DB",
+    "button_text": "\ud83d\udcca Status Akun",
+    "callback_data": "sub_akun_status",
+    "latency_ms": 649.61,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udc64 **KELOLA AKUN**  Pilih aksi:",
+    "after_snippet": "\ud83d\udcca **STATUS AKUN**  Total akun: 66 Siap digunakan: 66 Akan di",
+    "buttons_after": [
+      "\u2795 Tambah Akun Login",
+      "\u2795 Tambah Akun Manual",
+      "\ud83d\udccb Lihat Semua Akun",
+      "\u2139\ufe0f Info Akun",
+      "\ud83d\udcca Status Akun",
+      "\ud83e\uddea Test Akun",
+      "\ud83d\uddd1\ufe0f Hapus Akun",
+      "\ud83d\udd04 Reset Status",
+      "\ud83c\udff7\ufe0f Kelola Tag",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali"
+    ],
+    "timestamp": "2026-08-23T13:21:42.692603+00:00"
+  },
+  {
+    "step": "Buka Daftar Akun (Page 1)",
+    "button_text": "\ud83d\udccb Lihat Semua Akun",
+    "callback_data": "sub_akun_list",
+    "latency_ms": 634.99,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udcca **STATUS AKUN**  Total akun: 66 Siap digunakan: 66 Akan di",
+    "after_snippet": "\ud83d\udcca **DAFTAR AKUN (66 Akun)**  Pilih akun untuk melihat info r",
+    "buttons_after": [
+      "\ud83d\udfe2 1. 994996946715 (Mixuea)",
+      "\ud83d\udfe2 2. 994772810541 (Lumina Se)",
+      "\ud83d\udfe2 3. 994704112843 (Biankasi)",
+      "\ud83d\udfe2 4. 573154153530 (Khiman)",
+      "\ud83d\udfe2 5. 994772817148 (Rinibae)",
+      "\ud83d\udcc4 1/14",
+      "Next \u25b6\ufe0f",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali ke Kelola Akun"
+    ],
+    "timestamp": "2026-08-23T13:21:44.982340+00:00"
+  },
+  {
+    "step": "Paginasi Akun (Halaman 2)",
+    "button_text": "Next \u25b6\ufe0f",
+    "callback_data": "acc_page:list:1",
+    "latency_ms": 642.28,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udcca **DAFTAR AKUN (66 Akun)**  Pilih akun untuk melihat info r",
+    "after_snippet": "\ud83d\udcca **DAFTAR AKUN** (66 akun)  Pilih akun dari daftar di bawah",
+    "buttons_after": [
+      "\ud83d\udfe2 6. 994996941266 (Jikin)",
+      "\ud83d\udfe2 7. 994996947562 (Ferdinand)",
+      "\ud83d\udfe2 8. 994772810510 (Jinku)",
+      "\ud83d\udfe2 9. 994772810347 (Iska)",
+      "\ud83d\udfe2 10. 994772815491 (Rajah)",
+      "\u25c0\ufe0f Prev",
+      "\ud83d\udcc4 2/14",
+      "Next \u25b6\ufe0f",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali ke Kelola Akun"
+    ],
+    "timestamp": "2026-08-23T13:21:47.275350+00:00"
+  },
+  {
+    "step": "Paginasi Akun (Kembali Hal 1)",
+    "button_text": "\u25c0\ufe0f Prev",
+    "callback_data": "acc_page:list:0",
+    "latency_ms": 637.18,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udcca **DAFTAR AKUN** (66 akun)  Pilih akun dari daftar di bawah",
+    "after_snippet": "\ud83d\udcca **DAFTAR AKUN** (66 akun)  Pilih akun dari daftar di bawah",
+    "buttons_after": [
+      "\ud83d\udfe2 1. 994996946715 (Mixuea)",
+      "\ud83d\udfe2 2. 994772810541 (Lumina Se)",
+      "\ud83d\udfe2 3. 994704112843 (Biankasi)",
+      "\ud83d\udfe2 4. 573154153530 (Khiman)",
+      "\ud83d\udfe2 5. 994772817148 (Rinibae)",
+      "\ud83d\udcc4 1/14",
+      "Next \u25b6\ufe0f",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali ke Kelola Akun"
+    ],
+    "timestamp": "2026-08-23T13:21:49.564772+00:00"
+  },
+  {
+    "step": "Klik Ringkasan Akun 1",
+    "button_text": "\ud83d\udfe2 1. 994996946715 (Mixuea)",
+    "callback_data": "acc_act:list:994996946715",
+    "latency_ms": 637.72,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udcca **DAFTAR AKUN** (66 akun)  Pilih akun dari daftar di bawah",
+    "after_snippet": "\ud83d\udc64 **RINGKASAN AKUN**  \ud83d\udcde **Nomor:** `994996946715` \ud83d\udc64 **Nama:*",
+    "buttons_after": [
+      "\ud83d\udd19 Kembali ke Daftar"
+    ],
+    "timestamp": "2026-08-23T13:21:51.857392+00:00"
+  },
+  {
+    "step": "Kembali ke Daftar Akun",
+    "button_text": "\ud83d\udd19 Kembali ke Daftar",
+    "callback_data": "sub_akun_list",
+    "latency_ms": 653.64,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udc64 **RINGKASAN AKUN**  \ud83d\udcde **Nomor:** `994996946715` \ud83d\udc64 **Nama:*",
+    "after_snippet": "\ud83d\udcca **DAFTAR AKUN (66 Akun)**  Pilih akun untuk melihat info r",
+    "buttons_after": [
+      "\ud83d\udfe2 1. 994996946715 (Mixuea)",
+      "\ud83d\udfe2 2. 994772810541 (Lumina Se)",
+      "\ud83d\udfe2 3. 994704112843 (Biankasi)",
+      "\ud83d\udfe2 4. 573154153530 (Khiman)",
+      "\ud83d\udfe2 5. 994772817148 (Rinibae)",
+      "\ud83d\udcc4 1/14",
+      "Next \u25b6\ufe0f",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali ke Kelola Akun"
+    ],
+    "timestamp": "2026-08-23T13:21:54.161654+00:00"
+  },
+  {
+    "step": "Kembali ke Submenu Kelola Akun",
+    "button_text": "\ud83d\udd19 Kembali ke Kelola Akun",
+    "callback_data": "sub_back_akun",
+    "latency_ms": 661.59,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udcca **DAFTAR AKUN (66 Akun)**  Pilih akun untuk melihat info r",
+    "after_snippet": "\ud83d\udc64 **KELOLA AKUN**  Pilih aksi:",
+    "buttons_after": [
+      "\u2795 Tambah Akun Login",
+      "\u2795 Tambah Akun Manual",
+      "\ud83d\udccb Lihat Semua Akun",
+      "\u2139\ufe0f Info Akun",
+      "\ud83d\udcca Status Akun",
+      "\ud83e\uddea Test Akun",
+      "\ud83d\uddd1\ufe0f Hapus Akun",
+      "\ud83d\udd04 Reset Status",
+      "\ud83c\udff7\ufe0f Kelola Tag",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali"
+    ],
+    "timestamp": "2026-08-23T13:21:56.478611+00:00"
+  },
+  {
+    "step": "Buka Info Detail Akun 1",
+    "button_text": "\ud83d\udfe2 1. 994996946715 (Mixuea)",
+    "callback_data": "acc_act:info:994996946715",
+    "latency_ms": 643.58,
+    "status": "REAL_PASS",
+    "before_snippet": "\u2139\ufe0f **INFORMASI DETAIL AKUN**  Pilih akun untuk melihat detai",
+    "after_snippet": "\u2139\ufe0f **INFORMASI DETAIL AKUN**  \ud83d\udcde **Nomor Telepon:** `99499694",
+    "buttons_after": [
+      "\ud83d\udd19 Kembali ke Daftar"
+    ],
+    "timestamp": "2026-08-23T13:22:01.147878+00:00"
+  },
+  {
+    "step": "Eksekusi Test Koneksi Akun 1",
+    "button_text": "\ud83d\udfe2 1. 994996946715 (Mixuea)",
+    "callback_data": "acc_act:test:994996946715",
+    "latency_ms": 4702.59,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83e\uddea **TEST KONEKSI AKUN**  Pilih akun untuk ditest kinerjanya:",
+    "after_snippet": "\ud83e\uddea **HASIL TEST AKUN**  \ud83d\udcde **Akun:** `994996946715` \ud83d\udea6 **Status",
+    "buttons_after": [
+      "\ud83d\udd19 Kembali ke Daftar"
+    ],
+    "timestamp": "2026-08-23T13:22:12.991179+00:00"
+  },
+  {
+    "step": "Buka Menu Kelola Tag",
+    "button_text": "\ud83c\udff7\ufe0f Kelola Tag",
+    "callback_data": "sub_akun_tags",
+    "latency_ms": 638.35,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udc64 **KELOLA AKUN**  Pilih aksi:",
+    "after_snippet": "\ud83c\udff7\ufe0f **KELOLA TAG AKUN**  Pilih akun untuk menambah/mengedit t",
+    "buttons_after": [
+      "\ud83d\udfe2 1. 994996946715 (Mixuea)",
+      "\ud83d\udfe2 2. 994772810541 (Lumina Se)",
+      "\ud83d\udfe2 3. 994704112843 (Biankasi)",
+      "\ud83d\udfe2 4. 573154153530 (Khiman)",
+      "\ud83d\udfe2 5. 994772817148 (Rinibae)",
+      "\ud83d\udcc4 1/14",
+      "Next \u25b6\ufe0f",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali ke Kelola Akun"
+    ],
+    "timestamp": "2026-08-23T13:22:20.231491+00:00"
+  },
+  {
+    "step": "Buka Menu Reset Status",
+    "button_text": "\ud83d\udd04 Reset Status",
+    "callback_data": "sub_akun_reset",
+    "latency_ms": 648.39,
+    "status": "REAL_PASS",
+    "before_snippet": "\ud83d\udc64 **KELOLA AKUN**  Pilih aksi:",
+    "after_snippet": "\u2705 Semua akun sudah dalam status **aktif**. Tidak ada yang pe",
+    "buttons_after": [
+      "\u2795 Tambah Akun Login",
+      "\u2795 Tambah Akun Manual",
+      "\ud83d\udccb Lihat Semua Akun",
+      "\u2139\ufe0f Info Akun",
+      "\ud83d\udcca Status Akun",
+      "\ud83e\uddea Test Akun",
+      "\ud83d\uddd1\ufe0f Hapus Akun",
+      "\ud83d\udd04 Reset Status",
+      "\ud83c\udff7\ufe0f Kelola Tag",
+      "\ud83d\udd0e Cari Akun",
+      "\ud83d\udd19 Kembali"
+    ],
+    "timestamp": "2026-08-23T13:22:24.843435+00:00"
+  },
+  {
+    "step": "Audit Keselamatan Hapus Akun",
+    "button_text": "\ud83d\uddd1\ufe0f Hapus Akun",
+    "callback_data": "sub_akun_delete",
+    "latency_ms": 0.0,
+    "status": "SKIPPED_FOR_SAFETY",
+    "before_snippet": "Protected from deletion",
+    "after_snippet": "Database accounts preserved intact",
+    "buttons_after": [],
+    "timestamp": "2026-08-23T13:22:27.136597+00:00"
+  }
+]

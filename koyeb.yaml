@@ -1,0 +1,28 @@
+name: teleku-bot
+services:
+  - name: teleku-bot
+    type: web
+    docker:
+      dockerfile: Dockerfile
+    health_checks:
+      - protocol: http
+        path: /health
+        port: 8000
+        initial_delay_seconds: 5
+        interval_seconds: 30
+        timeout_seconds: 5
+    scaling:
+      min: 1
+      max: 1
+    instance_type: free
+    regions:
+      - sin
+    env:
+      - key: PORT
+        value: "8000"
+      - key: TELEKU_BOT_TOKEN
+        secret: TELEKU_BOT_TOKEN
+      - key: ADMIN_USER_IDS
+        secret: ADMIN_USER_IDS
+      - key: MONGODB_URI
+        secret: MONGODB_URI
