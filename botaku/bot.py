@@ -308,6 +308,9 @@ def build_application():
             ],
             STATE_AUTO_DELETE_PILIH: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_auto_delete_pilih),
+                CallbackQueryHandler(bot_auto_delete_pilih, pattern=r"^aut_del_"),
+                CallbackQueryHandler(q_bot_auto_delete_pilih, pattern=r"^menu_opt:"),
+                CallbackQueryHandler(bot_submenu_callback, pattern=r"^sub_"),
             ],
             STATE_AUTO_RUN_PILIH: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_auto_run_pilih_handler),
@@ -340,10 +343,13 @@ def build_application():
             # ===== SCHEDULE STATES =====
             STATE_SCH_PILIH_AUTO: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_sch_pilih_auto),
+                CallbackQueryHandler(bot_sch_pilih_auto, pattern=r"^sch_sel_auto:"),
+                CallbackQueryHandler(bot_submenu_callback, pattern=r"^sub_"),
             ],
             STATE_SCH_MODE: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_sch_mode),
                 CallbackQueryHandler(q_bot_sch_mode, pattern=r"^menu_opt:"),
+                CallbackQueryHandler(bot_submenu_callback, pattern=r"^sub_"),
             ],
             STATE_SCH_TIME_VALUE: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_sch_time_value),
@@ -357,6 +363,7 @@ def build_application():
             STATE_SCH_AKUN_SCOPE: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_sch_akun_scope),
                 CallbackQueryHandler(q_bot_sch_akun_scope, pattern=r"^menu_opt:"),
+                CallbackQueryHandler(bot_submenu_callback, pattern=r"^sub_"),
             ],
             STATE_SCH_AKUN_VALUE: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_sch_akun_value),
@@ -364,14 +371,19 @@ def build_application():
             STATE_SCH_CONFIRM: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_sch_confirm),
                 CallbackQueryHandler(q_bot_sch_confirm, pattern=r"^menu_opt:"),
+                CallbackQueryHandler(bot_submenu_callback, pattern=r"^sub_"),
             ],
             STATE_SCH_TOGGLE_PILIH: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_sch_toggle_pilih),
+                CallbackQueryHandler(bot_sch_toggle_pilih, pattern=r"^sch_tog_"),
                 CallbackQueryHandler(q_bot_sch_toggle_pilih, pattern=r"^menu_opt:"),
+                CallbackQueryHandler(bot_submenu_callback, pattern=r"^sub_"),
             ],
             STATE_SCH_DELETE_PILIH: [
                 MessageHandler(filters.TEXT & ~filters.COMMAND, bot_sch_delete_pilih),
+                CallbackQueryHandler(bot_sch_delete_pilih, pattern=r"^sch_del_"),
                 CallbackQueryHandler(q_bot_sch_delete_pilih, pattern=r"^menu_opt:"),
+                CallbackQueryHandler(bot_submenu_callback, pattern=r"^sub_"),
             ],
         },
         fallbacks=[
@@ -392,7 +404,11 @@ def build_application():
     app.add_handler(CallbackQueryHandler(bot_accounts_search_callback, pattern=r"^acc_search:"))
     app.add_handler(CallbackQueryHandler(bot_accounts_search_cancel_callback, pattern=r"^acc_search_cancel:"))
     app.add_handler(CallbackQueryHandler(bot_delete_confirm_callback, pattern=r"^conf_delete:"))
+    app.add_handler(CallbackQueryHandler(bot_auto_delete_pilih, pattern=r"^aut_del_"))
     app.add_handler(CallbackQueryHandler(bot_automation_callback, pattern=r"^aut_"))
+    app.add_handler(CallbackQueryHandler(bot_sch_delete_pilih, pattern=r"^sch_del_"))
+    app.add_handler(CallbackQueryHandler(bot_sch_toggle_pilih, pattern=r"^sch_tog_"))
+    app.add_handler(CallbackQueryHandler(bot_sch_pilih_auto, pattern=r"^sch_sel_auto:"))
 
     try:
         from .ux import bot_runtime_callback as _rt_cb

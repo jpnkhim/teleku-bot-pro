@@ -602,38 +602,86 @@ async def bot_auto_hapus_menu(update: "Update", context: "ContextTypes.DEFAULT_T
     user_id = update.effective_user.id
     items = automation_list(user_id)
     if not items:
-        await bot_send_main_menu(update, context, "📋 Belum ada automation yang bisa dihapus.")
+        await bot_send_main_menu(update, context, "📋 Belum ada script automation yang tersimpan.")
         return STATE_MAIN_MENU
     context.user_data["auto_delete_list"] = items
-    lines = ["🗑️ *HAPUS AUTOMATION*\n\nBalas dengan *nomor urut* automation yang ingin dihapus:\n"]
+    
+    buttons = []
     for i, a in enumerate(items, 1):
-        lines.append(f"{i}. {a.get('name', '')} — `{a.get('id', '')}`")
-    msg = update.effective_message or update.message
-    if msg:
-        await msg.reply_text(
-        "\n".join(lines), reply_markup=get_cancel_keyboard(), parse_mode="Markdown"
-    )
+        name = a.get("name", "Unnamed")
+        id_ = a.get("id", "")
+        steps_count = len(a.get("steps", []))
+        buttons.append([InlineKeyboardButton(f"🗑️ {i}. {name[:18]} ({steps_count} step)", callback_data=f"aut_del_conf:{id_}")])
+        
+    buttons.append([InlineKeyboardButton("🔙 Kembali ke Automation", callback_data="sub_back_automation")])
+    
+    msg_text = "🗑️ *HAPUS SCRIPT AUTOMATION*\n\nPilih script yang ingin dihapus:"
+    if update.callback_query:
+        await safe_edit_query_message(update.callback_query, msg_text, reply_markup=InlineKeyboardMarkup(buttons), parse_mode="Markdown", context=context)
+    elif update.message:
+        await update.message.reply_text(msg_text, reply_markup=InlineKeyboardMarkup(buttons), parse_mode="Markdown")
+        
     return STATE_AUTO_DELETE_PILIH
 
+async def q_bot_auto_delete_pilih(update, context): return await bot_inline_opt_bridge(update, context, bot_auto_delete_pilih)
+
 async def bot_auto_delete_pilih(update: "Update", context: "ContextTypes.DEFAULT_TYPE"):
-    pesan = (update.message.text or "").strip()
-    if pesan.startswith("🔙"):
+    pesan = (update.message.text or "").strip() if update.message else ""
+    if not pesan and update.callback_query:
+        pesan = update.callback_query.data or ""
+
+    if pesan.startswith("🔙") or pesan in ["sub_back_automation", "sub_back_main"]:
         return await handle_cancel(update, context)
-    items = context.user_data.get("auto_delete_list", [])
-    if not pesan.isdigit():
-        await update.message.reply_text("❌ Masukkan nomor urut yang valid:", reply_markup=get_cancel_keyboard())
-        return STATE_AUTO_DELETE_PILIH
-    idx = int(pesan) - 1
-    if idx < 0 or idx >= len(items):
-        await update.message.reply_text("❌ Nomor di luar range. Coba lagi:", reply_markup=get_cancel_keyboard())
-        return STATE_AUTO_DELETE_PILIH
-    auto = items[idx]
-    ok = automation_delete(update.effective_user.id, auto["id"])
-    if ok:
-        await bot_send_main_menu(update, context, f"✅ Automation *{auto.get('name', '')}* berhasil dihapus.")
-    else:
-        await bot_send_main_menu(update, context, "❌ Gagal menghapus automation.")
-    return STATE_MAIN_MENU
+
+    user_id = update.effective_user.id
+    items = context.user_data.get("auto_delete_list") or automation_list(user_id)
+    auto_pilihan = None
+
+    if pesan.startswith("aut_del_conf:"):
+        auto_id = pesan.split(":", 1)[1]
+        for a in items:
+            if str(a.get("id")) == auto_id:
+                auto_pilihan = a
+                break
+        if auto_pilihan:
+            prompt = (
+                f"⚠️ *KONFIRMASI HAPUS AUTOMATION*\n\n"
+                f"Apakah Anda yakin ingin menghapus script *\x27{auto_pilihan.get('name')}\x27*?"
+            )
+            buttons = [
+                [InlineKeyboardButton("🔥 Ya, Hapus!", callback_data=f"aut_del_exe:{auto_id}"),
+                 InlineKeyboardButton("❌ Batal", callback_data="sub_auto_delete")]
+            ]
+            if update.callback_query:
+                await safe_edit_query_message(update.callback_query, prompt, reply_markup=InlineKeyboardMarkup(buttons), parse_mode="Markdown", context=context)
+            return STATE_AUTO_DELETE_PILIH
+
+    elif pesan.startswith("aut_del_exe:"):
+        auto_id = pesan.split(":", 1)[1]
+        ok = automation_delete(user_id, auto_id)
+        if ok:
+            msg = "✅ *Script automation berhasil dihapus!*"
+        else:
+            msg = "❌ Gagal menghapus automation."
+        await bot_send_main_menu(update, context, msg)
+        return STATE_MAIN_MENU
+
+    elif pesan.isdigit():
+        idx = int(pesan) - 1
+        if 0 <= idx < len(items):
+            auto_pilihan = items[idx]
+            ok = automation_delete(user_id, auto_pilihan["id"])
+            if ok:
+                await bot_send_main_menu(update, context, f"✅ Automation *{auto_pilihan.get('name', '')}* berhasil dihapus.")
+            else:
+                await bot_send_main_menu(update, context, "❌ Gagal menghapus automation.")
+            return STATE_MAIN_MENU
+        else:
+            if update.message:
+                await update.message.reply_text("❌ Nomor di luar range. Coba lagi:", reply_markup=get_cancel_keyboard())
+            return STATE_AUTO_DELETE_PILIH
+
+    return STATE_AUTO_DELETE_PILIH
 
 async def bot_auto_run_pilih(update: "Update", context: "ContextTypes.DEFAULT_TYPE"):
     user_id = update.effective_user.id
