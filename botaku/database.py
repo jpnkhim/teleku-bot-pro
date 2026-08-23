@@ -1,8 +1,9 @@
 """
 botaku.database - MongoDB init + async wrappers
-Fix blocking DB di event loop (CRITICAL-05)
+Robust TLS/SSL connection handling for Firestore MongoDB API, MongoDB Atlas, and Koyeb deployments
 """
 from __future__ import annotations
+import os
 import asyncio
 import logging
 from .config import MONGO_URL
@@ -10,13 +11,20 @@ from .config import MONGO_URL
 logger = logging.getLogger("telekubot")
 
 try:
+    import certifi
+    CERTIFI_CA = certifi.where()
+except ImportError:
+    CERTIFI_CA = None
+
+try:
     from pymongo import MongoClient, ASCENDING
-    from pymongo.errors import DuplicateKeyError, ConnectionFailure
+    from pymongo.errors import DuplicateKeyError, ConnectionFailure, ServerSelectionTimeoutError
 except ImportError:
     MongoClient = None
     ASCENDING = 1
     DuplicateKeyError = Exception
     ConnectionFailure = Exception
+    ServerSelectionTimeoutError = Exception
 
 # Global collections (akan diisi init_database)
 client = None
@@ -29,49 +37,75 @@ schedule_collection = None
 def init_database():
     global client, db, collection, log_collection, automation_collection, schedule_collection
     if MongoClient is None:
-        logger.error("pymongo not installed")
+        logger.error("❌ pymongo not installed")
         return None, None, None
     
-    import os
     mongo_uri = (
         MONGO_URL
         or os.getenv("MONGODB_URI", "").strip()
         or os.getenv("MONGO_URL", "").strip()
         or os.getenv("TELEKU_MONGO_URL", "").strip()
+        or os.getenv("MONGODB_URL", "").strip()
     )
     if not mongo_uri:
         logger.error("❌ MONGODB_URI / MONGO_URL environment variable tidak di-set!")
         return None, None, None
-        
+
+    # Sanitasi URI: hilangkan whitespace/kutip yang tidak sengaja terbawa
+    mongo_uri = mongo_uri.strip().strip("'").strip('"')
+
+    # Attempt 1: Standard connection with certifi CA bundle
     try:
-        client = MongoClient(
-            mongo_uri,
-            serverSelectionTimeoutMS=15000,
-            connectTimeoutMS=15000,
-            socketTimeoutMS=15000
-        )
-        client.admin.command('ping')
-        # Ambil default database dari URI atau fallback ke indonesian
+        kwargs = {
+            "serverSelectionTimeoutMS": 10000,
+            "connectTimeoutMS": 10000,
+            "socketTimeoutMS": 10000
+        }
+        if CERTIFI_CA and os.path.exists(CERTIFI_CA):
+            kwargs["tlsCAFile"] = CERTIFI_CA
+
+        candidate_client = MongoClient(mongo_uri, **kwargs)
+        candidate_client.admin.command('ping')
+        client = candidate_client
+        logger.info("✅ Database connected via certifi TLS bundle")
+    except Exception as e1:
+        logger.warning(f"⚠️ Primary TLS connection attempt failed: {e1}. Trying fallback TLS configuration...")
+        try:
+            # Attempt 2: Fallback with tlsAllowInvalidCertificates for Firestore/DocumentDB TLS compatibility
+            fallback_client = MongoClient(
+                mongo_uri,
+                tlsAllowInvalidCertificates=True,
+                serverSelectionTimeoutMS=12000,
+                connectTimeoutMS=12000,
+                socketTimeoutMS=12000
+            )
+            fallback_client.admin.command('ping')
+            client = fallback_client
+            logger.info("✅ Database connected via fallback TLS configuration")
+        except Exception as e2:
+            logger.error(f"❌ DB connection error: Primary ({e1}) | Fallback ({e2})")
+            return None, None, None
+
+    try:
         try:
             db_name = client.get_default_database().name
         except Exception:
             db_name = "indonesian"
+            
         db = client[db_name]
         collection = db['telegram_accounts']
         try:
             collection.create_index([("nomor_telepon", ASCENDING)], unique=True)
         except Exception as idx_err:
-            logger.warning(f"Index creation warning: {idx_err}")
+            logger.warning(f"Index check: {idx_err}")
+            
         log_collection = db["telegram_logs"]
         automation_collection = db["automation_tasks"]
         schedule_collection = db["automation_schedules"]
-        logger.info(f"✅ Database connected (DB: {db_name})")
+        logger.info(f"✅ Database initialized successfully (Database: {db_name}, Accounts: {collection.count_documents({})})")
         return client, db, collection
-    except ConnectionFailure as e:
-        logger.error(f"❌ Mongo ConnectionFailure: {e}")
-        return None, None, None
     except Exception as e:
-        logger.error(f"❌ DB init error: {e}")
+        logger.error(f"❌ DB initialization error: {e}")
         return None, None, None
 
 # === Async wrappers untuk hindari blocking event loop ===
