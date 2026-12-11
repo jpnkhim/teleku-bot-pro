@@ -13,3 +13,10 @@ tests/
 .coverage
 htmlcov/
 teleku-bot-main.zip
+REAL_*.json
+REAL_*.md
+AUDIT_*.md
+FINAL_*.md
+import_akun_*.json
+telegram_accounts_export_*.json
+join_targets_*.txt

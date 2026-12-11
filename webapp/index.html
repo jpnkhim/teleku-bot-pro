@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TeleKu Pro — Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-text">
+    <p class="greeting" id="greeting">Halo!</p>
+    <p class="subtitle" id="subtitle">TeleKu Pro · semua fitur gratis</p>
+  </div>
+  <span class="badge badge-supporter" id="supporter-badge" hidden>Supporter</span>
+  <button type="button" class="icon-btn" id="refresh-btn" aria-label="Muat ulang">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+  </button>
+</header>
+
+<div class="banner" id="banner" role="alert" hidden>
+  <p class="banner-text" id="banner-text"></p>
+  <button type="button" class="banner-btn" id="banner-retry">Coba lagi</button>
+</div>
+
+<main id="main">
+  <section class="tab-panel" id="panel-dashboard" data-panel="dashboard" aria-label="Dashboard"></section>
+  <section class="tab-panel" id="panel-akun" data-panel="akun" aria-label="Akun saya" hidden></section>
+  <section class="tab-panel" id="panel-automation" data-panel="automation" aria-label="Automation" hidden></section>
+  <section class="tab-panel" id="panel-aktivitas" data-panel="aktivitas" aria-label="Aktivitas" hidden></section>
+  <section class="tab-panel" id="panel-tim" data-panel="tim" aria-label="Tim" hidden></section>
+  <section class="tab-panel" id="panel-galeri" data-panel="galeri" aria-label="Galeri template" hidden></section>
+  <section class="tab-panel" id="panel-donatur" data-panel="donatur" aria-label="Donatur" hidden></section>
+</main>
+
+<nav class="tab-bar" aria-label="Navigasi utama">
+  <button type="button" class="tab-btn is-active" data-tab="dashboard">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+    <span>Dashboard</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="akun">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+    <span>Akun</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="automation">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 12.5H11L9.5 22 19 10.5h-6.5L13 2z"/></svg>
+    <span>Automation</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="aktivitas">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
+    <span>Aktivitas</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="tim">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.3 2.9-5 6.5-5s6.5 1.7 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.9.7 3 2.2 3 4.6"/></svg>
+    <span>Tim</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="galeri">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+    <span>Galeri</span>
+  </button>
+  <button type="button" class="tab-btn" data-tab="donatur">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.1 3.9 3.5 7-2.3 4.4-9.8 9-9.8 9z" transform="scale(.92) translate(1 0)"/></svg>
+    <span>Donatur</span>
+  </button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

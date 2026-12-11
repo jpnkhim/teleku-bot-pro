@@ -1,9 +1,9 @@
-name: teleku-bot
+name: teleku-pro
 services:
-  - name: teleku-bot
+  - name: teleku-pro
     type: web
     docker:
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.pro
     ports:
       - port: 8000
         protocol: http
@@ -14,7 +14,7 @@ services:
       - protocol: http
         path: /health
         port: 8000
-        initial_delay_seconds: 10
+        initial_delay_seconds: 15
         interval_seconds: 30
         timeout_seconds: 5
     scaling:
@@ -26,3 +26,8 @@ services:
     env:
       - key: PORT
         value: "8000"
+      # Isi nilai asli di dashboard Koyeb (Secrets), JANGAN commit ke repo:
+      # TELEKU_BOT_TOKEN, OWNER_USER_IDS,
+      # USER_DATABASE_URLS + SESSION_DATABASE_URLS (pooler Supabase 6543)
+      # atau DATABASE_URL tunggal, DB_CAPACITY_PER_SHARD=10000,
+      # QRIS_IMAGE_PATH (opsional), WEBAPP_URL=https://<domain-koyeb>/app
